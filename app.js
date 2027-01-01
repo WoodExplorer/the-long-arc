@@ -87,7 +87,7 @@ function run(){
 }
 controls();
 $('configform').addEventListener('submit',e=>{e.preventDefault();run();});
-$('reset').addEventListener('click',()=>{$('configform').reset();for(const id of ['growth','expansion','ownership','tax'])$(id).dispatchEvent(new Event('input'));$('behavior').dispatchEvent(new Event('change'));run();});
+$('resetSettings').addEventListener('click',()=>{$('configform').reset();for(const id of ['growth','expansion','ownership','tax'])$(id).dispatchEvent(new Event('input'));$('behavior').dispatchEvent(new Event('change'));run();});
 $('metric').addEventListener('change',drawMetric);
 $('randomPerson').addEventListener('click',()=>{if(!result)return;selectedPerson=(selectedPerson+1+Math.floor(Math.random()*(result.exemplar.people.length-1)))%result.exemplar.people.length;drawPerson();});
 $('personId').addEventListener('change',()=>{if(!result)return;const value=Number($('personId').value); if(Number.isInteger(value)&&value>=0&&value<result.exemplar.people.length){selectedPerson=value;}drawPerson();});
