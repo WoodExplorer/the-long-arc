@@ -19,6 +19,9 @@ test('browser entry scripts run, render data, update controls, and build experim
  const submit=new Node(),defaults={growth:'.16',expansion:'0',ownership:'.85',tax:'.20',mechanism:'substitute',behavior:'bounded',default:'0',reference:'growth',seed:'42',runs:'4',metric:'employment',personId:'0'};
  for(const id of ids)elements[id]=new Node();
  for(const [k,v] of Object.entries(defaults))elements[k].value=v;
+ // HTMLFormElement exposes named controls as own properties. A form control
+ // named/id'd "reset" shadows form.reset() in real browsers.
+ if(elements.reset)elements.configform.reset=elements.reset;
  let exported=null;
  const ctx={window:{LongArc:M},document:{getElementById:id=>{assert.ok(elements[id],id);return elements[id];},createElementNS:()=>new Node(),createElement:()=>new Node()},Event:class{constructor(type){this.type=type;}},setTimeout:fn=>fn(),console,Blob:class{constructor(xs){exported=JSON.parse(xs[0]);}},URL:{createObjectURL:()=>'/test',revokeObjectURL:()=>{}}};
  vm.runInNewContext(app,ctx);
@@ -35,4 +38,14 @@ test('browser entry scripts run, render data, update controls, and build experim
  elements.download.click();
  assert.equal(exported.referenceConfig.ownership,0);assert.equal(exported.scenarioConfig.ownership,.85);
  assert.equal(exported.runSeeds.length,4);assert.equal(exported.pairedDifferences.length,25);
+ // Regression: after a policy fork and changed controls, reset must actually
+ // restore defaults, rerun, and export the zero-growth reference.
+ elements.growth.value='.28';elements.ownership.value='.2';
+ const resetId=html.match(/<button[^>]+id="([^"]+)"[^>]*>Reset illustrative settings<\/button>/)[1];
+ elements[resetId].click();
+ assert.equal(elements.reference.value,'growth');assert.equal(elements.growth.value,'.16');
+ assert.equal(elements.ownership.value,'.85');
+ assert.equal(elements.referenceLegend.textContent,'Zero AI capability growth');
+ elements.download.click();assert.equal(exported.referenceConfig.growth,0);
+ assert.equal(exported.scenarioConfig.growth,.16);assert.equal(exported.scenarioConfig.ownership,.85);
 });
