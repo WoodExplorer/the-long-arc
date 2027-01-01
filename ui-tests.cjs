@@ -4,6 +4,9 @@ const test=require('node:test'), assert=require('node:assert/strict'), fs=requir
 const M=require('./model.js');
 test('browser entry scripts run, render data, update controls, and build experiment export',()=>{
  const html=fs.readFileSync(__dirname+'/index.html','utf8'),app=fs.readFileSync(__dirname+'/app.js','utf8');
+ // A new Pages HTML release must not load an old cached script or stylesheet.
+ const releaseVersion='0.1.1';
+ for(const asset of ['model.js','app.js','style.css'])assert.ok(html.includes(asset+'?v='+releaseVersion),'Versioned asset '+asset);
  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);const elements={};
  class Node {
   constructor(){this.events={};this.children=[];this.attributes={};this.value='';this.checked=false;this.disabled=false;this.innerHTML='';this.textContent='';}
