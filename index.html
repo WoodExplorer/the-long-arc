@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#192820">
+<title>The Long Arc · A laboratory for possible futures</title>
+<link rel="stylesheet" href="style.css">
+<script src="model.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header class="masthead"><a class="brand" href="#top">THE LONG ARC <span>◒</span></a><nav aria-label="Page sections"><a href="#laboratory">Lab</a><a href="#lives">Lives</a><a href="#findings">Findings</a><a href="#methods">Methods</a></nav></header>
+<main id="top">
+<section class="hero">
+ <div class="eyebrow">EXPERIMENT 001 <span> / </span> AI, LABOR &amp; OWNERSHIP</div>
+ <h1>The future is<br>not a single line.</h1>
+ <p>What if machines do more of the work, but people do not share equally in what they produce? Explore how alternative starting assumptions change an economy, and a single life within it.</p>
+ <div class="hero-foot"><span><i></i> SYNTHETIC MODEL · NOT A FORECAST</span><span>600 households / 30 firms / 25 annual steps</span></div>
+ <svg aria-hidden="true" class="hero-arc" viewBox="0 0 400 400"><circle cx="200" cy="200" r="180"/><circle cx="200" cy="200" r="142"/><circle cx="200" cy="200" r="104"/><path d="M22 200Q200 20 378 200Q200 380 22 200Z"/><path d="M200 22Q20 200 200 378Q380 200 200 22Z"/><circle class="glow" cx="200" cy="200" r="8"/></svg>
+</section>
+<section id="laboratory" class="section">
+ <div class="section-head"><div><div class="eyebrow">01 / THE LABORATORY</div><h2>Change the rules.</h2></div><p>Choose one world. Compare it against the same synthetic population under a different assumption. Both use matched random seeds. Every output comes from the engine.</p></div>
+ <div class="lab-grid">
+  <aside class="controls"><h3>World settings</h3><form id="configform">
+   <label for="growth">AI capability growth <output id="growthValue">16%</output></label><input id="growth" type="range" min="0" max=".32" step=".02" value=".16"><small>Annual improvement, capped at 18 units.</small>
+   <label for="mechanism">AI role</label><select id="mechanism"><option value="substitute">Replace automatable tasks</option><option value="assist">Assist human workers</option></select>
+   <label for="expansion">External demand response <output id="expansionValue">0%</output></label><input id="expansion" type="range" min="0" max=".35" step=".05" value="0"><small>Hypothetical additional purchases as AI capability grows.</small>
+   <label for="ownership">Concentrated profit share <output id="ownershipValue">85%</output></label><input id="ownership" type="range" min="0" max="1" step=".05" value=".85"><small>Share of dividends reserved for ~10% owners.</small>
+   <label for="tax">Tax rate <output id="taxValue">20%</output></label><input id="tax" type="range" min="0" max=".7" step=".05" value=".2"><small>Wage and profit taxes redistributed equally.</small>
+   <label for="behavior">Retraining choice model</label><select id="behavior"><option value="bounded">Bounded choice (defaults &amp; friction)</option><option value="rational">Expected-earnings threshold</option></select>
+   <label for="default">Training enrollment default</label><select id="default"><option value="0">Opt in</option><option value="1">Opt out</option></select><small>Only affects bounded choice.</small>
+   <label for="reference">Reference world</label><select id="reference"><option value="growth">Zero AI capability growth</option><option value="default">Force training opt-in</option><option value="ownership">Equal household profit shares</option><option value="mechanism">Alternative AI role</option><option value="expansion">No additional external demand</option></select><small>Only the selected reference assumption changes; zero growth does not disable AI.</small>
+   <div class="two-col"><div><label for="seed">Seed</label><input id="seed" type="number" min="0" max="4294967295" value="42" step="1" required></div><div><label for="runs">Paired runs</label><select id="runs"><option>4</option><option selected>8</option><option>16</option><option>30</option></select></div></div>
+   <button type="submit" class="primary">Run experiment <span aria-hidden="true">↗</span></button>
+   <button type="button" id="reset" class="plain">Reset illustrative settings</button>
+  </form></aside>
+  <div class="results">
+   <div id="status" role="status" aria-live="polite">Preparing example experiment…</div>
+   <div id="metrics" class="metrics" aria-label="Final-year results"></div><p class="muted">Paired Δ = median of the same-seed differences, not the difference of two medians.</p>
+   <div class="chart-card"><div class="chart-top"><div><div class="eyebrow">WORLD TRAJECTORY</div><h3 id="metricTitle">Employment</h3></div><label class="sr-only" for="metric">Select metric</label><select id="metric"><option value="employment">Employment</option><option value="medianIncome">Median disposable income</option><option value="sales">Realized sales</option><option value="output">Gross production</option><option value="wealthGini">Cash inequality (Gini)</option><option value="incomeGini">Income inequality (Gini)</option><option value="lowCash">Low cash share</option><option value="aiUnits">AI capacity leased</option><option value="trained">Completed retraining</option></select></div>
+   <div class="chart-legend"><span><i class="swatch teal"></i> Selected world</span><span><i class="swatch gray"></i> <span id="referenceLegend">Zero AI growth</span></span><span><i class="swatch band"></i> 10th–90th percentile, selected</span></div>
+   <svg id="chart" viewBox="0 0 680 300" role="img" aria-label="World trajectory chart"></svg><p id="chartSummary" class="muted"></p></div>
+   <details class="result-table"><summary>Inspect every year (ensemble medians)</summary><div class="table-wrap"><table id="yearTable"></table></div></details>
+   <button id="download" class="plain" disabled>Download reproducible experiment JSON ↓</button>
+  </div>
+ </div>
+</section>
+<section id="lives" class="section human-section">
+ <div class="section-head"><div><div class="eyebrow">02 / ONE LIFE, TWO FUTURES</div><h2>Behind the numbers.</h2></div><p>Follow the same person across two matched-seed worlds. Their work, cash and retraining change from rules, not a prewritten story. This is one synthetic household, not a representative case.</p></div>
+ <div class="person-nav"><button id="randomPerson">Draw another household</button><label for="personId">Household ID</label><input id="personId" type="number" min="0" max="599" value="0"></div>
+ <div id="personProfile" class="person-profile"></div>
+ <div id="personSummary" class="person-grid"></div>
+ <div class="chart-card"><div class="eyebrow">SAME HOUSEHOLD · CASH BALANCE</div><svg id="personChart" viewBox="0 0 680 300" role="img" aria-label="Household cash trajectories"></svg><p id="personChartSummary" class="muted"></p></div>
+ <details class="result-table"><summary>Inspect the household's annual states</summary><div class="table-wrap"><table id="personTable"></table></div></details>
+</section>
+<section id="findings" class="section findings">
+ <div class="section-head"><div><div class="eyebrow">03 / FIRST 30-SEED FINDINGS</div><h2>Different rules, different futures.</h2></div><p>Final-year median paired differences across 30 identical-seed comparisons of 600 synthetic households and 30 firms. The numerical results reflect illustrative assumptions, not predictions or empirical estimates.</p></div>
+ <div class="finding-grid">
+  <article><div class="eyebrow">SUBSTITUTION VS ZERO GROWTH</div><strong>−46.7 pp</strong><h3>Employment</h3><p>Realized sales increased while median income fell by 1.2 synthetic units and cash Gini rose by 0.303.</p></article>
+  <article><div class="eyebrow">ASSISTANCE VS ZERO GROWTH</div><strong>−26.3 pp</strong><h3>Employment</h3><p>AI that assists workers still reduces employment in this fixed-role, limited-demand mechanism.</p></article>
+  <article><div class="eyebrow">ASSISTANCE + DEMAND EXPANSION</div><strong>0.0 pp</strong><h3>Employment</h3><p>The model's explicit, assumed additional outside demand eliminates the median employment decline. Median income rises by 0.3 units versus zero growth.</p></article>
+ </div>
+ <div class="finding-extras">
+  <article><h3>Defaults matter, but not mechanically.</h3><p>Opt-out increased median completed retraining by 126.5 events versus opt-in. The employment change was +1.2 percentage points, with a 10th–90th seed percentile range from −3.4 to +3.2. The rational-threshold variant, by design, showed no default effect.</p></article>
+  <article><h3>Ownership changes spending and distribution.</h3><p>Equal profit shares, rather than concentrating 85% of dividends among approximately 10% of households, increased median employment by 11.2 points and reduced cash Gini by 0.432 in the substitution scenario.</p></article>
+ </div>
+ <p class="finding-caution"><strong>Not a forecast.</strong> These are consequences of our specified mechanisms. The expanded market demand is supplied as a scenario input, not generated as a discovery. Before making real-world claims, test empirical calibration, structural alternatives and omitted institutions.</p>
+ <a class="report-link" href="https://github.com/WoodExplorer/the-long-arc/blob/main/EXPERIMENTS.md">Read the full 30-seed experiment report ↗</a>
+</section>
+<section id="methods" class="section methods">
+ <div class="section-head"><div><div class="eyebrow">04 / WHAT WE KNOW &amp; WHAT WE ASSUME</div><h2>A model is an argument.</h2></div><p>Every surprising result is a starting point for investigation, not a conclusion about the world.</p></div>
+ <div class="method-grid">
+  <article><span>01</span><h3>Rules, not scripts</h3><p>Firms choose between paid labor and leased AI capacity by estimated cost per task, limited by available cash, compute and the role's automatable share. Human hiring follows skill-adjusted productivity, a small incumbent preference and a locally expected sales target.</p></article>
+  <article><span>02</span><h3>Human frictions</h3><p>Unemployed people may pay to change their skill sector. The bounded-choice variant includes individual friction and an enrollment default; a rival threshold rule ignores both. Neither claims to reproduce actual human decision-making.</p></article>
+  <article><span>03</span><h3>Money is tracked</h3><p>Household consumption and wages transfer cash internally. External buyers add cash. Leased compute and training services remove cash. Tax revenue and distributed profits go to households. The ledger is checked each step.</p></article>
+  <article><span>04</span><h3>Two AI mechanisms</h3><p>Substitution creates direct task capacity; assistance increases the productivity of up to two workers per leased AI unit. Additional external demand can be switched on separately, but it is an explicit scenario assumption, not an emergent discovery.</p></article>
+  <article><span>05</span><h3>Interpret cautiously</h3><p>Fixed role wages and product prices, simplified firm decisions, no births, death, credit, explicit capital investment, geopolitics or realistic energy market. Cash is not total wealth, and income is not wellbeing. The initial parameters are illustrative and uncalibrated.</p></article>
+  <article><span>06</span><h3>Test what could be wrong</h3><p>The shaded range represents variation across selected seeds, not uncertainty about real economies. Change the mechanisms and look for conclusions that reverse. Read the underlying model and tests before trusting a result.</p></article>
+ </div>
+ <div class="method-links"><a href="https://github.com/WoodExplorer/the-long-arc/blob/main/EXPERIMENTS.md">30-seed experiment report ↗</a><a href="https://github.com/WoodExplorer/the-long-arc/blob/main/RESEARCH.md">Research charter ↗</a><a href="https://github.com/WoodExplorer/the-long-arc/blob/main/ASSUMPTIONS.md">Assumptions registry ↗</a><a href="model.js">Model source ↗</a><a href="tests.js">Engine tests ↗</a><a href="review-tests.cjs">Independent review tests ↗</a><a href="https://github.com/WoodExplorer/the-long-arc/blob/main/REVIEW.md">Independent review ↗</a></div>
+ <p class="muted">Plain text: <a href="EXPERIMENTS.md">results</a> · <a href="RESEARCH.md">charter</a> · <a href="ASSUMPTIONS.md">assumptions</a> · <a href="REVIEW.md">review</a>.</p>
+</section>
+</main>
+<footer><span>THE LONG ARC / EXPERIMENT 001</span><span>A research instrument for possible futures, not a prediction.</span></footer>
+<noscript><p>JavaScript is needed for this local simulation. No network calls are made by the application.</p></noscript>
+</body>
+</html>
