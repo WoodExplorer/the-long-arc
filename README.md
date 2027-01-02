@@ -35,6 +35,7 @@ Then open http://localhost:8000.
 - [Assumptions registry](ASSUMPTIONS.md): implemented mechanisms, parameter provenance and omissions.
 - [First experimental results](EXPERIMENTS.md): 30 matched-seed comparisons of alternative assumptions.
 - [Independent review](REVIEW.md): adversarial methodological and technical checks.
+- [V1 empirical design and first historical reality check](research/2027-01-02-v1-empirical-design.md): independently reproduced published-data comparison and proposed post-displacement recovery benchmark. No calibration of the simulator yet.
 - [Simulation engine](model.js), [experiment runner](experiments.js), [engine tests](tests.js), [UI boundary test](ui-tests.cjs), [independent review tests](review-tests.cjs).
 
 ## Interpretation
